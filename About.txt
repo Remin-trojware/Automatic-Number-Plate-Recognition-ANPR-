@@ -1,0 +1,24 @@
+Automatic Number Plate Recognition (ANPR)
+
+ANPR is a computer vision-based system that detects vehicle Number Plates
+from img.. and extracts the text using OCR.
+
+Feature:
+- Detect number plate from a car image.
+- Extracts plate region using contours.
+- Read number plates text using OCR.
+- Display intermediate steps for better understadning.
+- Beginner friendly and project based.
+
+______________________________________________________
+
+Tech Stack.
+
+-python 3.12
+-opencv
+-numpy
+-pytesseract
+-tesseract OCR (External Enigne).
+
+Thank you.
+Developed by Remin.
