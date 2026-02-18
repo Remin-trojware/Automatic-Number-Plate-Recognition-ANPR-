@@ -12,7 +12,7 @@ def center_window(win_name, img):
 
     cv2.moveWindow(win_name,x,y)
 
-img=cv2.imread("Img/deccanherald_import_sites_dh_files_article_images_2012_08_09_270431.jpg")
+img=cv2.imread("Img/images.jpeg")
 cv2.namedWindow('Car Img',cv2.WINDOW_NORMAL)
 cv2.imshow('Car Img', img)
 center_window('Car Img',img)
