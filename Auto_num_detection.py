@@ -33,3 +33,26 @@ edged=cv2.Canny(gray,30,200)
 cv2.imshow('Edges', edged)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
+
+contours,_ =cv2.findContours(
+    edged, cv2.RETR_TREE,cv2.CHAIN_APPROX_SIMPLE
+)
+contours=sorted(contours, key=cv2.contourArea,reverse=True)
+
+plate_cnt=None
+
+for c in contours:
+    peri=cv2.arcLength(c,True)
+    approx=cv2.approxPolyDP(c,0.018*peri, True)
+    if len(approx)==4:
+        plate_cnt=approx
+        break
+
+x,y,w,h=cv2.boundingRect(plate_cnt)
+plate_img=gray[y:y+h,x:x+w]
+
+cv2.namedWindow('Num plt',cv2.WINDOW_NORMAL)
+cv2.imshow('Num plt', plate_img)
+center_window('Num plt',plate_img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
